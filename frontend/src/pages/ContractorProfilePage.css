@@ -1,0 +1,234 @@
+/* ─────── GLOBAL & BODY ─────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #0f0f1f 0%, #1a1a2e 100%);
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+/* ─────── MAIN PAGE ─────── */
+.contractor-profile-page {
+  min-height: 100vh;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #0f0f1f 0%, #1a1a2e 100%);
+}
+
+/* ─────── CONTAINER GRID ─────── */
+.profile-container {
+  max-width: 1100px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+/* ─────── PROFILE CARD ─────── */
+.profile-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 35px;
+  text-align: center;
+  border: 1.5px solid rgba(0, 255, 150, 0.3);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 25px 60px rgba(0, 255, 150, 0.25);
+  border-color: #00ff9d;
+}
+
+.profile-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #00ff9d;
+  box-shadow: 0 0 40px rgba(0, 255, 150, 0.6);
+  transition: all 0.4s;
+}
+
+.profile-img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 60px rgba(0, 255, 150, 0.8);
+}
+
+.info h1 {
+  font-size: 32px;
+  color: #00ff9d;
+  margin: 20px 0 8px;
+  font-weight: 700;
+}
+
+.verified-badge {
+  background: #00ff9d;
+  color: black;
+  font-weight: bold;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  margin-left: 12px;
+  box-shadow: 0 4px 15px rgba(0, 255, 150, 0.4);
+}
+
+.role {
+  font-size: 20px;
+  color: #00ff9d;
+  margin: 12px 0;
+  font-weight: 500;
+}
+
+.desc {
+  font-size: 16px;
+  color: #ccc;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+
+.stats {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.stats span {
+  background: rgba(0, 255, 150, 0.2);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 15px;
+  border: 1px solid rgba(0, 255, 150, 0.4);
+}
+
+/* ─────── BOOKING CARD ─────── */
+.booking-card {
+  background: rgba(0, 255, 150, 0.08);
+  border: 2px solid #00ff9d;
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  height: fit-content;
+}
+
+.booking-card h2 {
+  color: #00ff9d;
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 25px;
+  font-weight: 700;
+}
+
+.booking-card input,
+.booking-card textarea {
+  width: 100%;
+  padding: 16px;
+  margin: 12px 0;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1.5px solid rgba(0, 255, 150, 0.5);
+  border-radius: 14px;
+  color: white;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.booking-card input:focus,
+.booking-card textarea:focus {
+  outline: none;
+  border-color: #00ff9d;
+  box-shadow: 0 0 20px rgba(0, 255, 150, 0.4);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.book-now-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #00ff9d, #00cc7a);
+  color: black;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: all 0.4s;
+  box-shadow: 0 10px 30px rgba(0, 255, 150, 0.4);
+}
+
+.book-now-btn:hover {
+  background: white;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 20px 50px rgba(0, 255, 150, 0.6);
+}
+
+/* ─────── SUCCESS TOAST ─────── */
+.success-toast {
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #00ff9d, #00cc7a);
+  color: black;
+  padding: 18px 40px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 18px;
+  z-index: 99999;
+  box-shadow: 0 15px 40px rgba(0, 255, 150, 0.5);
+  animation: toastPop 0.6s ease-out;
+}
+
+@keyframes toastPop {
+  0% { transform: translateX(-50%) translateY(-120px) scale(0.7); opacity: 0; }
+  70% { transform: translateX(-50%) translateY(15px) scale(1.05); }
+  100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+}
+
+/* ─────── LOADER ─────── */
+.loader {
+  text-align: center;
+  padding: 120px 20px;
+  font-size: 24px;
+  color: #00ff9d;
+  font-weight: bold;
+}
+
+/* ─────── RESPONSIVE ─────── */
+@media (max-width: 992px) {
+  .profile-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .profile-img {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-card, .booking-card {
+    padding: 25px;
+  }
+  
+  .info h1 {
+    font-size: 26px;
+  }
+  
+  .book-now-btn {
+    font-size: 18px;
+    padding: 16px;
+  }
+}

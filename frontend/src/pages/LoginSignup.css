@@ -1,0 +1,609 @@
+/* ====================== LOGIN POPUP OVERLAY ====================== */
+.login-popup-overlay, .login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: overlayFadeIn 0.3s ease;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* ====================== LOGIN POPUP CARD ====================== */
+.login-popup, .login-card {
+  width: 380px;
+  max-width: 95%;
+  background: white;
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 36px;
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  box-shadow: 0 20px 60px rgba(59, 130, 246, 0.15);
+  position: relative;
+  overflow: hidden;
+  animation: popupSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popupSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-popup::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.03), rgba(139, 92, 246, 0.03));
+  pointer-events: none;
+  border-radius: 24px;
+}
+
+/* ====================== LOGIN HEADER ====================== */
+.login-popup h2, .login-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.login-sub {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.85rem;
+  margin: 0 0 24px 0;
+  font-weight: 500;
+}
+
+/* ====================== CLOSE BUTTON ====================== */
+.login-close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: #f1f5f9;
+  border-radius: 50%;
+  font-size: 18px;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.login-close:hover {
+  background: #fee;
+  color: #ef4444;
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* ====================== INPUT GROUP ====================== */
+.input-group {
+  position: relative;
+  margin: 16px 0;
+}
+
+.input-group input,
+.login-input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #e0e7ff;
+  background: #f8faff;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.input-group input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.input-group input:focus,
+.login-input:focus {
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+/* ====================== SEND OTP BUTTON ====================== */
+.send-otp-btn, .resend-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+}
+
+.send-otp-btn:hover, .resend-btn:hover {
+  transform: translateY(-50%) scale(1.05);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+}
+
+.send-otp-btn:active, .resend-btn:active {
+  transform: translateY(-50%) scale(0.98);
+}
+
+/* ====================== OTP SECTION ====================== */
+.otp-section {
+  margin: 20px 0;
+}
+
+.otp-section input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8faff;
+  border: 1.5px solid #e0e7ff;
+  text-align: center;
+  letter-spacing: 6px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #3b82f6;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.otp-section input:focus {
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.otp-sent-text {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #10b981;
+  font-weight: 600;
+  font-size: 0.8rem;
+  background: #d1fae5;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+/* ====================== CONTRACTOR FIELDS ====================== */
+.contractor-fields input,
+.contractor-fields select {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f8faff;
+  border: 1.5px solid #e0e7ff;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+  box-sizing: border-box;
+}
+
+.contractor-fields input::placeholder {
+  color: #94a3b8;
+}
+
+.contractor-fields select:hover,
+.contractor-fields input:hover {
+  border-color: #bfdbfe;
+  background: white;
+  transform: translateY(-1px);
+}
+
+.contractor-fields select:focus,
+.contractor-fields input:focus {
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+.contractor-fields select option {
+  background: white;
+  color: #334155;
+  padding: 10px;
+  font-weight: 500;
+}
+
+/* ====================== SUBMIT BUTTON ====================== */
+.submit-btn, .glow-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before, .glow-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.6s;
+}
+
+.submit-btn:hover:not(:disabled), .glow-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+}
+
+.submit-btn:hover::before, .glow-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ====================== SECONDARY BUTTON ====================== */
+.glow-btn.secondary {
+  background: #f1f5f9;
+  color: #475569;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.glow-btn.secondary:hover {
+  background: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ====================== TOGGLE TEXT ====================== */
+.toggle-text {
+  text-align: center;
+  margin-top: 20px;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.toggle-text:hover {
+  color: #3b82f6;
+}
+
+/* ====================== PREMIUM LIGHT TOAST ====================== */
+.custom-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: #334155;
+  padding: 14px 28px;
+  border-radius: 16px;
+  box-shadow: 
+    0 8px 32px rgba(59, 130, 246, 0.2),
+    0 0 0 1px rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  z-index: 99999;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(10px);
+  animation: toastPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 280px;
+  justify-content: space-between;
+}
+
+@keyframes toastPop {
+  0% {
+    transform: translateX(-50%) translateY(-80px) scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) translateY(5px) scale(1.02);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.custom-toast::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+  pointer-events: none;
+}
+
+/* Toast Success Variant */
+.custom-toast.success {
+  border-color: rgba(16, 185, 129, 0.3);
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.15);
+  color: #065f46;
+}
+
+.custom-toast.success::before {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(52, 211, 153, 0.05));
+}
+
+/* Toast Error Variant */
+.custom-toast.error {
+  border-color: rgba(239, 68, 68, 0.3);
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.15);
+  color: #991b1b;
+}
+
+.custom-toast.error::before {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(252, 165, 165, 0.05));
+}
+
+/* Toast Warning Variant */
+.custom-toast.warning {
+  border-color: rgba(245, 158, 11, 0.3);
+  box-shadow: 0 8px 32px rgba(245, 158, 11, 0.15);
+  color: #92400e;
+}
+
+.custom-toast.warning::before {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(251, 191, 36, 0.05));
+}
+
+/* Toast Close Button */
+.custom-toast button {
+  background: none;
+  border: none;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+  flex-shrink: 0;
+}
+
+.custom-toast button:hover {
+  background: rgba(0, 0, 0, 0.08);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Toast Icon (optional) */
+.toast-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.custom-toast.success .toast-icon {
+  background: #d1fae5;
+  color: #10b981;
+}
+
+.custom-toast.error .toast-icon {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.custom-toast.warning .toast-icon {
+  background: #fef3c7;
+  color: #f59e0b;
+}
+
+/* Shimmer Effect */
+.custom-toast::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* ====================== ANIMATIONS ====================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 480px) {
+  .login-popup, .login-card {
+    width: 100%;
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+
+  .login-popup h2, .login-title {
+    font-size: 1.4rem;
+  }
+
+  .custom-toast {
+    min-width: 260px;
+    padding: 12px 20px;
+    font-size: 0.85rem;
+  }
+
+  .otp-section input {
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+  }
+}
+
+/* ====================== UTILITY CLASSES ====================== */
+.mb-12 { margin-bottom: 12px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-20 { margin-bottom: 20px; }
+.mt-20 { margin-top: 20px; }
+
+.text-center { text-align: center; }
+.font-bold { font-weight: 600; }
+.text-sm { font-size: 0.85rem; }
+
+/* ====================== LOADING SPINNER ====================== */
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Button with loading state */
+.submit-btn.loading, .glow-btn.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.submit-btn.loading::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* ====================== FOCUS VISIBLE ====================== */
+*:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline-offset: 0;
+}
+
+/* ====================== ACCESSIBILITY ====================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

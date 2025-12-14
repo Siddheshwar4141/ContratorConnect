@@ -1,0 +1,120 @@
+.booking-flow {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 30px;
+  background: rgba(44, 130, 201, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-align: center;
+  color: #ffffff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.booking-flow:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.booking-flow h2 {
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.step {
+  font-size: 1.2em;
+  font-weight: 500;
+  color: #e0e0e0;
+  margin-bottom: 20px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.select-input {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #080707;
+  font-size: 1em;
+  width: 200px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.select-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.02);
+}
+
+.select-input option {
+  background: #2c5282;
+  color: #ffffff;
+}
+
+.next-btn {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  background: #51814b;
+  color: #ffffff;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.next-btn:hover:not(:disabled) {
+  background: #2e3d5c;
+  transform: translateY(-2px);
+}
+
+.next-btn:disabled {
+  background: #4a5568;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .booking-flow {
+    max-width: 90%;
+    padding: 20px;
+  }
+
+  .booking-flow h2 {
+    font-size: 1.5em;
+  }
+
+  .step {
+    font-size: 1em;
+  }
+
+  .form-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .select-input {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .next-btn {
+    padding: 10px 20px;
+  }
+}

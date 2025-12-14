@@ -1,0 +1,19 @@
+.filters {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.filters label {
+  display: block;
+  margin: 15px 0;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.filters input[type="checkbox"],
+.filters input[type="range"] {
+  margin-left: 10px;
+}
